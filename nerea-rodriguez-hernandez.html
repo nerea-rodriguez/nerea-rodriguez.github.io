@@ -1,0 +1,609 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="Nerea Rodríguez Hernández — Ingeniera de Datos especializada en Databricks, Azure y Spark. Tenerife, España · Remoto.">
+<link rel="icon" href="data:,">
+<title>Nerea Rodríguez Hernández — Ingeniera de Datos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Sora:wght@500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f3f7fb; --bg2:#eaf2f8; --surface:#ffffff; --surface2:#f7fafc;
+  --ink:#0b2239; --muted:#4b6478; --faint:#71879a;
+  --line:#d9e5ef; --navy:#0a2a4a; --blue:#1463b8; --teal:#0a8f7d; --teal-soft:#e0f4f0;
+  --blue-soft:#e3eefb; --amber:#b97a12; --amber-soft:#fbf0da;
+  --shadow:0 18px 45px rgba(10,42,74,.10);
+  --radius:20px;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#06141f; --bg2:#081c2c; --surface:#0b2438; --surface2:#0e2a41;
+    --ink:#ecf4fa; --muted:#b3c7d7; --faint:#8ba6ba;
+    --line:#1c3d57; --navy:#d7e9f7; --blue:#6db3f2; --teal:#35c9b2; --teal-soft:#0d3530;
+    --blue-soft:#123452; --amber:#e8b35c; --amber-soft:#3a2c12;
+    --shadow:0 18px 45px rgba(0,0,0,.35);
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} *{animation:none!important;transition:none!important} }
+body{
+  margin:0; background:var(--bg); color:var(--ink);
+  font-family:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;
+  font-size:17px; line-height:1.65; -webkit-font-smoothing:antialiased;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+}
+h1,h2,h3{font-family:"Sora","Manrope",sans-serif;line-height:1.15;margin:0;letter-spacing:-.02em}
+a{color:var(--blue)}
+button{font:inherit;cursor:pointer;min-height:40px}
+:focus-visible{outline:3px solid var(--teal);outline-offset:3px;border-radius:8px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 22px}
+.skip{position:absolute;left:-9999px;top:0;background:var(--navy);color:#fff;padding:10px 16px;z-index:99}
+.skip:focus{left:12px;top:12px}
+
+/* Nav */
+header.nav{
+  position:sticky;top:0;z-index:50;
+  background:color-mix(in srgb,var(--bg) 88%,transparent);
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--line);
+}
+.nav-inner{display:flex;align-items:center;gap:18px;min-height:64px}
+.brand{display:flex;align-items:center;gap:11px;text-decoration:none;color:var(--ink);font-weight:800;font-family:"Sora",sans-serif;white-space:nowrap}
+.brand .mark{
+  width:38px;height:38px;border-radius:11px;display:grid;place-items:center;color:#fff;font-size:15px;letter-spacing:.02em;
+  background:linear-gradient(135deg,#0a2a4a,#0a8f7d);
+}
+nav.links{display:flex;gap:4px;margin-left:auto;flex-wrap:wrap;justify-content:flex-end}
+nav.links a{color:var(--muted);text-decoration:none;font-weight:600;font-size:15px;padding:9px 11px;border-radius:10px}
+nav.links a:hover{color:var(--ink);background:var(--surface)}
+.lang{display:flex;border:1px solid var(--line);border-radius:999px;padding:3px;background:var(--surface);flex:none}
+.lang button{border:0;background:transparent;color:var(--muted);font-weight:800;font-size:13px;padding:5px 13px;border-radius:999px;min-height:32px}
+.lang button[aria-pressed="true"]{background:var(--navy);color:var(--bg)}
+@media (prefers-color-scheme: dark){ .lang button[aria-pressed="true"]{background:var(--teal);color:#04241e} }
+@media (max-width:860px){ nav.links{display:none} .brand{font-size:15px} .nav-inner{justify-content:space-between} }
+
+/* Hero */
+.hero{position:relative;overflow:hidden;background:
+  radial-gradient(720px 420px at 88% -10%, color-mix(in srgb,var(--teal) 22%,transparent), transparent 65%),
+  radial-gradient(640px 420px at -10% 10%, color-mix(in srgb,var(--blue) 18%,transparent), transparent 65%),
+  linear-gradient(180deg,var(--bg2),var(--bg));
+  border-bottom:1px solid var(--line);
+}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:48px;padding-top:72px;padding-bottom:64px;align-items:center}
+@media (max-width:900px){ .hero-grid{grid-template-columns:1fr;padding-top:48px;padding-bottom:52px;gap:36px} }
+.pill{display:inline-flex;align-items:center;gap:8px;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:14px;font-weight:700;color:var(--muted)}
+.pill .dot{width:9px;height:9px;border-radius:50%;background:var(--teal);box-shadow:0 0 0 4px var(--teal-soft)}
+h1{font-size:clamp(38px,6vw,60px);font-weight:800;margin:20px 0 6px}
+.role{font-size:clamp(20px,3vw,27px);font-weight:700;color:var(--teal);font-family:"Sora",sans-serif;letter-spacing:-.01em}
+.lede{color:var(--muted);font-size:18.5px;max-width:36em;margin:18px 0 0}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
+.btn{display:inline-flex;align-items:center;gap:9px;text-decoration:none;font-weight:800;font-size:15.5px;padding:13px 22px;border-radius:14px;border:1px solid transparent;transition:transform .15s ease,background .15s ease}
+.btn svg{flex:none}
+.btn.primary{background:linear-gradient(135deg,#0a2a4a,#0d5a8f);color:#fff}
+.btn.primary:hover{transform:translateY(-2px)}
+.btn.ghost{background:var(--surface);border-color:var(--line);color:var(--ink)}
+.btn.ghost:hover{transform:translateY(-2px);border-color:var(--teal)}
+.hero-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:40px;max-width:560px}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px 18px}
+.stat b{display:block;font-family:"Sora",sans-serif;font-size:27px;line-height:1;color:var(--navy)}
+.stat span{display:block;margin-top:6px;font-size:13.5px;font-weight:600;color:var(--muted);line-height:1.4}
+@media (max-width:520px){ .hero-stats{grid-template-columns:1fr 1fr 1fr;gap:9px} .stat{padding:13px} .stat b{font-size:22px} .stat span{font-size:12px} }
+
+/* Pipeline visual */
+.pipeline{background:var(--surface);border:1px solid var(--line);border-radius:24px;box-shadow:var(--shadow);padding:26px}
+.pipeline h2{font-size:14px;font-family:"JetBrains Mono",monospace;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--faint)}
+.pipe{margin-top:20px;display:flex;flex-direction:column;gap:0}
+.node{display:flex;align-items:center;gap:14px;background:var(--surface2);border:1px solid var(--line);border-radius:15px;padding:14px 16px}
+.node .ic{width:42px;height:42px;flex:none;border-radius:12px;display:grid;place-items:center;background:var(--blue-soft);color:var(--blue)}
+.node.teal .ic{background:var(--teal-soft);color:var(--teal)}
+.node b{display:block;font-size:15.5px;line-height:1.3}
+.node span{display:block;font-size:13.5px;color:var(--muted);line-height:1.4}
+.arrow{align-self:center;color:var(--teal);padding:3px 0;line-height:0}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.chip{font-family:"JetBrains Mono",monospace;font-size:12.5px;font-weight:600;background:var(--blue-soft);color:var(--blue);border-radius:999px;padding:5px 12px}
+.chip.t{background:var(--teal-soft);color:var(--teal)}
+
+/* Sections */
+section.block{padding:72px 0 8px}
+.sec-head{max-width:44em;margin-bottom:34px}
+.sec-head h2{font-size:clamp(27px,4vw,36px);font-weight:800}
+.sec-head p{color:var(--muted);margin:12px 0 0;font-size:17.5px}
+.rule{width:52px;height:5px;border-radius:99px;background:linear-gradient(90deg,var(--blue),var(--teal));margin-bottom:18px}
+
+.about-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:22px}
+@media (max-width:860px){ .about-grid{grid-template-columns:1fr} }
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:30px}
+.card p{color:var(--muted);margin:0 0 14px}
+.card p:last-child{margin-bottom:0}
+.card p strong{color:var(--ink)}
+.focus-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:16px}
+.focus-list li{display:flex;gap:13px}
+.focus-list .ic{width:40px;height:40px;flex:none;border-radius:11px;display:grid;place-items:center;background:var(--teal-soft);color:var(--teal)}
+.focus-list b{display:block;font-size:15.5px}
+.focus-list span{color:var(--muted);font-size:14.5px;line-height:1.5;display:block}
+
+/* Timeline */
+.timeline{position:relative;margin-left:8px;padding-left:34px}
+.timeline::before{content:"";position:absolute;left:7px;top:10px;bottom:10px;width:2px;background:linear-gradient(180deg,var(--teal),var(--blue),var(--line))}
+.job{position:relative;padding-bottom:34px}
+.job:last-child{padding-bottom:6px}
+.job::before{content:"";position:absolute;left:-34px;top:8px;width:16px;height:16px;border-radius:50%;background:var(--surface);border:4px solid var(--teal)}
+.job .when{font-family:"JetBrains Mono",monospace;font-size:13px;font-weight:600;color:var(--teal)}
+.job h3{font-size:21px;margin:5px 0 2px}
+.job .org{font-weight:700;color:var(--blue)}
+.job .where{color:var(--faint);font-size:14.5px;font-weight:600}
+.job ul{margin:12px 0 0;padding-left:20px;color:var(--muted)}
+.job li{margin:5px 0}
+.job li::marker{color:var(--teal)}
+.now-badge{display:inline-block;background:var(--teal-soft);color:var(--teal);font-size:12px;font-weight:800;border-radius:999px;padding:2px 10px;vertical-align:2px;margin-left:8px;letter-spacing:.03em}
+
+/* Skills */
+.skills-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+@media (max-width:760px){ .skills-grid{grid-template-columns:1fr} }
+.skill-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:26px}
+.skill-card h3{font-size:18px;display:flex;align-items:center;gap:11px;margin-bottom:16px}
+.skill-card h3 .ic{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;background:var(--blue-soft);color:var(--blue);flex:none}
+.tags{display:flex;flex-wrap:wrap;gap:8px}
+.tag{background:var(--surface2);border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:14.5px;font-weight:700;color:var(--ink)}
+
+/* Courses */
+.courses-band{background:linear-gradient(180deg,var(--bg2),var(--bg));border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-top:72px;padding:72px 0 76px}
+.filters{display:flex;flex-wrap:wrap;gap:9px;margin-bottom:26px}
+.filters button{border:1px solid var(--line);background:var(--surface);color:var(--muted);font-weight:800;font-size:14.5px;border-radius:999px;padding:9px 18px}
+.filters button:hover{color:var(--ink);border-color:var(--teal)}
+.filters button[aria-pressed="true"]{background:var(--navy);color:var(--bg);border-color:var(--navy)}
+@media (prefers-color-scheme: dark){ .filters button[aria-pressed="true"]{background:var(--teal);color:#04241e;border-color:var(--teal)} }
+.filters .count{opacity:.65;font-weight:700;margin-left:5px}
+.course-group{margin-bottom:30px}
+.course-group[hidden]{display:none}
+.course-group h3{font-size:19px;display:flex;align-items:baseline;gap:10px;margin-bottom:14px;flex-wrap:wrap}
+.course-group h3 .n{font-family:"JetBrains Mono",monospace;font-size:13px;color:var(--teal);font-weight:600}
+.course-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media (max-width:820px){ .course-list{grid-template-columns:1fr} }
+.course{display:flex;gap:13px;align-items:flex-start;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px 18px}
+.course .check{width:28px;height:28px;flex:none;border-radius:50%;background:var(--teal-soft);color:var(--teal);display:grid;place-items:center;margin-top:1px}
+.course b{font-size:15.5px;line-height:1.45;display:block;font-weight:700}
+.course .note{display:inline-block;margin-top:6px;font-size:12.5px;font-weight:800;background:var(--amber-soft);color:var(--amber);border-radius:999px;padding:2px 10px}
+.course .done{font-size:13px;color:var(--faint);font-weight:600}
+
+/* Education */
+.edu-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+@media (max-width:820px){ .edu-grid{grid-template-columns:1fr} }
+.edu{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:26px;display:flex;gap:16px}
+.edu .ic{width:46px;height:46px;flex:none;border-radius:13px;display:grid;place-items:center;background:var(--blue-soft);color:var(--blue)}
+.edu h3{font-size:17.5px;line-height:1.35}
+.edu .uni{color:var(--muted);font-weight:600;margin-top:4px;font-size:15px}
+.edu .when{font-family:"JetBrains Mono",monospace;font-size:13px;color:var(--teal);font-weight:600;margin-top:7px}
+.progress{display:inline-block;background:var(--amber-soft);color:var(--amber);font-size:12px;font-weight:800;border-radius:999px;padding:2px 10px;margin-left:8px;vertical-align:2px;font-family:"Manrope",sans-serif}
+
+/* Contact */
+.contact{margin:72px 0 0;background:linear-gradient(135deg,#0a2a4a,#0d4a63 60%,#0a6e5f);border-radius:28px;color:#fff;padding:52px 44px;position:relative;overflow:hidden}
+.contact::after{content:"";position:absolute;right:-90px;top:-90px;width:300px;height:300px;border-radius:50%;border:44px solid rgba(255,255,255,.07)}
+.contact h2{font-size:clamp(26px,4vw,36px);color:#fff;max-width:18em;position:relative;z-index:1}
+.contact p{color:#cfe3f2;max-width:38em;position:relative;z-index:1}
+.contact .cta{position:relative;z-index:1}
+.btn.white{background:#fff;color:#0a2a4a}
+.btn.white:hover{transform:translateY(-2px)}
+.btn.outline{background:transparent;border-color:rgba(255,255,255,.45);color:#fff}
+.btn.outline:hover{transform:translateY(-2px);border-color:#fff}
+.copy-note{font-size:14px;color:#a9f0df;font-weight:700;min-height:1.4em;margin-top:14px;position:relative;z-index:1}
+.langs{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
+.lang-card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px 22px;font-weight:700}
+.lang-card span{color:var(--muted);font-weight:600}
+footer{padding-top:44px;padding-bottom:54px;color:var(--faint);font-size:14.5px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+footer a{color:var(--muted);font-weight:700;text-decoration:none;padding:8px 4px}
+footer a:hover{color:var(--ink)}
+
+/* Content is always visible (scroll, print, capture). */
+.reveal{opacity:1;transform:none}
+@media print{ header.nav{display:none} }
+</style>
+</head>
+<body>
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a class="brand" href="#inicio"><span class="mark" aria-hidden="true">NR</span> Nerea Rodríguez</a>
+    <nav class="links" aria-label="Principal">
+      <a href="#sobre-mi" data-es="Sobre mí" data-en="About">Sobre mí</a>
+      <a href="#experiencia" data-es="Experiencia" data-en="Experience">Experiencia</a>
+      <a href="#habilidades" data-es="Habilidades" data-en="Skills">Habilidades</a>
+      <a href="#formacion-continua" data-es="Formación continua" data-en="Continuous learning">Formación continua</a>
+      <a href="#educacion" data-es="Educación" data-en="Education">Educación</a>
+      <a href="#contacto" data-es="Contacto" data-en="Contact">Contacto</a>
+    </nav>
+    <div class="lang" role="group" aria-label="Idioma / Language">
+      <button type="button" id="lang-es" aria-pressed="true">ES</button>
+      <button type="button" id="lang-en" aria-pressed="false">EN</button>
+    </div>
+  </div>
+</header>
+
+<main id="contenido">
+<!-- HERO -->
+<div class="hero" id="inicio">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="pill"><span class="dot" aria-hidden="true"></span><span data-es="Tenerife, España · Trabajo en remoto" data-en="Tenerife, Spain · Working remotely">Tenerife, España · Trabajo en remoto</span></span>
+      <h1>Nerea Rodríguez Hernández</h1>
+      <p class="role" data-es="Ingeniera de Datos | Databricks, Azure y Spark" data-en="Data Engineer | Databricks, Azure &amp; Spark">Ingeniera de Datos | Databricks, Azure y Spark</p>
+      <p class="lede" data-es="Ingeniera informática con experiencia desde 2023 en ingeniería de datos, ciencia de datos y productos de inteligencia artificial. Actualmente trabajo en Bluetab, an IBM Company, construyendo soluciones de datos escalables en la nube." data-en="Computer engineer with experience since 2023 across data engineering, data science and AI products. I currently work at Bluetab, an IBM Company, building scalable cloud data solutions.">Ingeniera informática con experiencia desde 2023 en ingeniería de datos, ciencia de datos y productos de inteligencia artificial. Actualmente trabajo en Bluetab, an IBM Company, construyendo soluciones de datos escalables en la nube.</p>
+      <div class="cta">
+        <a class="btn primary" href="mailto:rh.nerea@gmail.com">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>
+          <span data-es="Escríbeme" data-en="Email me">Escríbeme</span>
+        </a>
+        <a class="btn ghost" href="https://www.linkedin.com/in/nerea-rodr%C3%ADguez-hern%C3%A1ndez-3318b9194" target="_blank" rel="noopener">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.55V9h3.57v11.45z"/></svg>
+          LinkedIn
+        </a>
+        <a class="btn ghost" href="#formacion-continua">
+          <span data-es="Ver mis 22 cursos" data-en="See my 22 courses">Ver mis 22 cursos</span>
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+        </a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat"><b>22</b><span data-es="cursos de formación continua completados" data-en="continuous-learning courses completed">cursos de formación continua completados</span></div>
+        <div class="stat"><b>2023</b><span data-es="experiencia en datos desde" data-en="working with data since">experiencia en datos desde</span></div>
+        <div class="stat"><b style="font-size:clamp(15px,2vw,19px);line-height:1.3" data-es="Formación en Big Data y gestión de proyectos" data-en="Training in Big Data and project management">Formación en Big Data y gestión de proyectos</b></div>
+      </div>
+    </div>
+
+    <div class="pipeline reveal" aria-label="Stack principal">
+      <h2 data-es="Mi día a día con los datos" data-en="My day-to-day with data">Mi día a día con los datos</h2>
+      <div class="pipe">
+        <div class="node">
+          <span class="ic"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg></span>
+          <div><b data-es="Fuentes y bases de datos" data-en="Sources &amp; databases">Fuentes y bases de datos</b><span>MongoDB · Exadata · SQL Server</span></div>
+        </div>
+        <div class="arrow" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16M6 14l6 6 6-6"/></svg></div>
+        <div class="node teal">
+          <span class="ic"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4.5 13.5H11L9.5 22 19 9.5h-6.5L13 2z"/></svg></span>
+          <div><b data-es="Procesos ETL y Spark" data-en="ETL pipelines &amp; Spark">Procesos ETL y Spark</b><span>PySpark · Scala · Python</span></div>
+        </div>
+        <div class="arrow" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16M6 14l6 6 6-6"/></svg></div>
+        <div class="node">
+          <span class="ic"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.5 19a4.5 4.5 0 0 0 .4-8.98 6 6 0 0 0-11.6 1.4A4 4 0 0 0 7 19h10.5z"/></svg></span>
+          <div><b>Databricks Lakehouse · Azure</b><span data-es="Migraciones y cargas en la nube" data-en="Cloud migrations &amp; workloads">Migraciones y cargas en la nube</span></div>
+        </div>
+        <div class="arrow" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16M6 14l6 6 6-6"/></svg></div>
+        <div class="node teal">
+          <span class="ic"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span>
+          <div><b data-es="Análisis, BI e IA" data-en="Analytics, BI &amp; AI">Análisis, BI e IA</b><span>Power BI · LangChain · LLMs</span></div>
+        </div>
+      </div>
+      <div class="chips" aria-hidden="true">
+        <span class="chip">Databricks</span><span class="chip t">Azure</span><span class="chip">Spark</span><span class="chip t">Scala</span><span class="chip">Python</span><span class="chip t">SQL</span><span class="chip">TypeScript</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section class="block" id="sobre-mi">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="rule" aria-hidden="true"></div>
+      <h2 data-es="Sobre mí" data-en="About me">Sobre mí</h2>
+    </div>
+    <div class="about-grid">
+      <div class="card reveal">
+        <p data-es="Soy ingeniera informática y trabajo como ingeniera de datos en Bluetab, an IBM Company, en remoto desde Tenerife. Mi perfil es híbrido: combino la ingeniería de datos —Databricks, Azure, Spark/PySpark, Scala, Python, SQL y TypeScript— con formación en analítica de negocio y gestión de proyectos." data-en="I'm a computer engineer working as a data engineer at Bluetab, an IBM Company, remotely from Tenerife. My profile is hybrid: I combine data engineering — Databricks, Azure, Spark/PySpark, Scala, Python, SQL and TypeScript — with training in business analytics and project management.">Soy ingeniera informática y trabajo como ingeniera de datos en Bluetab, an IBM Company, en remoto desde Tenerife. Mi perfil es híbrido: combino la ingeniería de datos —Databricks, Azure, Spark/PySpark, Scala, Python, SQL y TypeScript— con formación en analítica de negocio y gestión de proyectos.</p>
+        <p data-es="Tengo formación en Big Data y Business Analytics por la Universidad Complutense de Madrid y actualmente curso un máster en Dirección y gestión de proyectos en la Universidad Nebrija. Me gusta entender el dato de principio a fin: desde su origen y transformación hasta el análisis que ayuda a tomar decisiones." data-en="I have training in Big Data and Business Analytics from Universidad Complutense de Madrid and I'm currently studying a master's in Project Direction and Management at Universidad Nebrija. I like understanding data end to end: from its source and transformation to the analysis that supports decision-making.">Tengo formación en Big Data y Business Analytics por la Universidad Complutense de Madrid y actualmente curso un máster en Dirección y gestión de proyectos en la Universidad Nebrija. Me gusta entender el dato de principio a fin: desde su origen y transformación hasta el análisis que ayuda a tomar decisiones.</p>
+        <p data-es="Además, mantengo una formación continua constante: he completado 22 cursos internos en mi empresa sobre ingeniería de datos, IA generativa, desarrollo y business intelligence." data-en="I also keep learning continuously: I have completed 22 internal training courses at my company covering data engineering, generative AI, software development and business intelligence.">Además, mantengo una formación continua constante: he completado 22 cursos internos en mi empresa sobre ingeniería de datos, IA generativa, desarrollo y business intelligence.</p>
+      </div>
+      <div class="card reveal">
+        <ul class="focus-list">
+          <li>
+            <span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.5 19a4.5 4.5 0 0 0 .4-8.98 6 6 0 0 0-11.6 1.4A4 4 0 0 0 7 19h10.5z"/></svg></span>
+            <div><b data-es="Datos en la nube" data-en="Cloud data platforms">Datos en la nube</b><span data-es="Databricks y Azure: migraciones, Lakehouse y cargas de trabajo escalables." data-en="Databricks and Azure: migrations, Lakehouse and scalable workloads.">Databricks y Azure: migraciones, Lakehouse y cargas de trabajo escalables.</span></div>
+          </li>
+          <li>
+            <span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="3"/><circle cx="18" cy="18" r="3"/><circle cx="18" cy="6" r="3"/><path d="M8.5 7.5 15.5 16M15 6H9"/></svg></span>
+            <div><b data-es="IA aplicada" data-en="Applied AI">IA aplicada</b><span data-es="Productos basados en IA, evaluación de modelos y aplicaciones con LLMs y LangChain." data-en="AI-based products, model evaluation and LLM applications with LangChain.">Productos basados en IA, evaluación de modelos y aplicaciones con LLMs y LangChain.</span></div>
+          </li>
+          <li>
+            <span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></span>
+            <div><b data-es="Visión de proyecto" data-en="Project mindset">Visión de proyecto</b><span data-es="Analítica de negocio y gestión de proyectos para conectar tecnología y objetivos." data-en="Business analytics and project management to connect technology with goals.">Analítica de negocio y gestión de proyectos para conectar tecnología y objetivos.</span></div>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section class="block" id="experiencia">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="rule" aria-hidden="true"></div>
+      <h2 data-es="Experiencia" data-en="Experience">Experiencia</h2>
+    </div>
+    <div class="timeline">
+      <article class="job reveal">
+        <p class="when"><span data-es="feb. 2024 — actualidad" data-en="Feb 2024 — present">feb. 2024 — actualidad</span><span class="now-badge" data-es="ACTUAL" data-en="CURRENT">ACTUAL</span></p>
+        <h3><span data-es="Ingeniera de Datos / Analista" data-en="Data Engineer / Analyst">Ingeniera de Datos / Analista</span></h3>
+        <p><span class="org">Bluetab, an IBM Company</span> · <span class="where" data-es="Remoto" data-en="Remote">Remoto</span></p>
+        <ul>
+          <li data-es="Migración de sistemas de bases de datos de MongoDB a Exadata, cuidando la consistencia y el rendimiento." data-en="Migrated database systems from MongoDB to Exadata, ensuring consistency and performance.">Migración de sistemas de bases de datos de MongoDB a Exadata, cuidando la consistencia y el rendimiento.</li>
+          <li data-es="Modificación de procesos ETL y realización de pruebas unitarias para validar los flujos de datos." data-en="Modified ETL processes and performed unit testing to validate data flows.">Modificación de procesos ETL y realización de pruebas unitarias para validar los flujos de datos.</li>
+          <li data-es="Desarrollo backend con microservicios en Java y apoyo en la migración de cargas de trabajo a Databricks." data-en="Backend development with Java microservices and support migrating workloads to Databricks.">Desarrollo backend con microservicios en Java y apoyo en la migración de cargas de trabajo a Databricks.</li>
+          <li data-es="Elaboración de historias técnicas y colaboración con Jenkins, Sonar y GitHub para CI/CD y calidad del código." data-en="Wrote technical stories and collaborated using Jenkins, Sonar and GitHub for CI/CD and code quality.">Elaboración de historias técnicas y colaboración con Jenkins, Sonar y GitHub para CI/CD y calidad del código.</li>
+        </ul>
+      </article>
+      <article class="job reveal">
+        <p class="when" data-es="feb. 2023 — feb. 2024" data-en="Feb 2023 — Feb 2024">feb. 2023 — feb. 2024</p>
+        <h3><span data-es="Ingeniera Analista de Software e IA" data-en="Software &amp; AI Analyst Engineer">Ingeniera Analista de Software e IA</span></h3>
+        <p><span class="org">AgnosPCB</span> · <span class="where" data-es="Santa Cruz de Tenerife · Híbrido" data-en="Santa Cruz de Tenerife · Hybrid">Santa Cruz de Tenerife · Híbrido</span></p>
+        <ul>
+          <li data-es="Diseño e implementación de una plataforma web full-stack para el seguimiento y la gestión de productos basados en IA." data-en="Designed and implemented a full-stack web platform for tracking and managing AI-based products.">Diseño e implementación de una plataforma web full-stack para el seguimiento y la gestión de productos basados en IA.</li>
+          <li data-es="Evaluación del rendimiento de modelos de IA, analizando si la precisión y la eficiencia mejoraban o empeoraban." data-en="Evaluated AI model performance, analysing whether accuracy and efficiency were improving or declining.">Evaluación del rendimiento de modelos de IA, analizando si la precisión y la eficiencia mejoraban o empeoraban.</li>
+          <li data-es="Comunicación directa con clientes y coordinación de entregas y soporte." data-en="Direct client communication and coordination of deliveries and support.">Comunicación directa con clientes y coordinación de entregas y soporte.</li>
+        </ul>
+      </article>
+      <article class="job reveal">
+        <p class="when" data-es="mar. 2022 — jun. 2022" data-en="Mar 2022 — Jun 2022">mar. 2022 — jun. 2022</p>
+        <h3><span data-es="Prácticas de Ingeniería de Software" data-en="Software Engineering Intern">Prácticas de Ingeniería de Software</span></h3>
+        <p><span class="org">Galileo Ingeniería y Servicios S.A.</span> · <span class="where">Tenerife</span></p>
+        <ul>
+          <li data-es="Desarrollo backend en proyectos de consultoría." data-en="Backend development on consulting projects.">Desarrollo backend en proyectos de consultoría.</li>
+        </ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section class="block" id="habilidades">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="rule" aria-hidden="true"></div>
+      <h2 data-es="Habilidades" data-en="Skills">Habilidades</h2>
+      <p data-es="Tecnologías con las que trabajo en proyectos de datos, nube e inteligencia artificial." data-en="Technologies I work with across data, cloud and artificial intelligence projects.">Tecnologías con las que trabajo en proyectos de datos, nube e inteligencia artificial.</p>
+    </div>
+    <div class="skills-grid">
+      <div class="skill-card reveal">
+        <h3><span class="ic"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg></span><span data-es="Datos y nube" data-en="Data &amp; Cloud">Datos y nube</span></h3>
+        <div class="tags"><span class="tag">Databricks</span><span class="tag">Microsoft Azure</span><span class="tag">Apache Spark / PySpark</span><span class="tag">BigQuery</span><span class="tag">MongoDB</span><span class="tag">Exadata</span><span class="tag">Hue</span><span class="tag">Docker</span><span class="tag">Power BI</span></div>
+      </div>
+      <div class="skill-card reveal">
+        <h3><span class="ic"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 6-6 6 6 6M16 6l6 6-6 6"/></svg></span><span data-es="Programación" data-en="Programming">Programación</span></h3>
+        <div class="tags"><span class="tag">SQL</span><span class="tag">Python</span><span class="tag">Scala</span><span class="tag">Java</span><span class="tag">TypeScript</span><span class="tag">JavaScript</span></div>
+      </div>
+      <div class="skill-card reveal">
+        <h3><span class="ic"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="8" r="3"/><path d="M6 9v6M18 11c0 4-5 3.5-8 5"/></svg></span><span data-es="Integración y DevOps" data-en="Integration &amp; DevOps">Integración y DevOps</span></h3>
+        <div class="tags"><span class="tag" data-es="Pipelines ETL" data-en="ETL pipelines">Pipelines ETL</span><span class="tag">Jenkins</span><span class="tag">Sonar</span><span class="tag">Git / GitHub</span><span class="tag">CI/CD</span></div>
+      </div>
+      <div class="skill-card reveal">
+        <h3><span class="ic"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 4.6L18.5 9l-4.6 1.4L12 15l-1.9-4.6L5.5 9l4.6-1.4L12 3z"/><path d="M19 15l.8 2 2 .8-2 .8L19 20.5l-.8-1.9-2-.8 2-.8L19 15z"/></svg></span><span data-es="IA y LLMs" data-en="AI &amp; LLMs">IA y LLMs</span></h3>
+        <div class="tags"><span class="tag">LangChain</span><span class="tag" data-es="Ingeniería de prompts" data-en="Prompt engineering">Ingeniería de prompts</span><span class="tag">Embeddings</span><span class="tag" data-es="Búsqueda semántica" data-en="Semantic search">Búsqueda semántica</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COURSES -->
+<div class="courses-band" id="formacion-continua">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="rule" aria-hidden="true"></div>
+      <h2 data-es="Formación continua" data-en="Continuous learning">Formación continua</h2>
+      <p data-es="He completado 22 cursos de formación interna en Bluetab. Filtra por área para explorarlos." data-en="I have completed 22 internal training courses at Bluetab. Filter by area to explore them.">He completado 22 cursos de formación interna en Bluetab. Filtra por área para explorarlos.</p>
+    </div>
+
+    <div class="filters" role="group" aria-label="Filtrar cursos / Filter courses">
+      <button type="button" data-filter="all" aria-pressed="true"><span data-es="Todos" data-en="All">Todos</span><span class="count">22</span></button>
+      <button type="button" data-filter="data" aria-pressed="false"><span data-es="Ingeniería de datos y Big Data" data-en="Data engineering &amp; Big Data">Ingeniería de datos y Big Data</span><span class="count">8</span></button>
+      <button type="button" data-filter="ia" aria-pressed="false"><span data-es="IA generativa y LLMs" data-en="Generative AI &amp; LLMs">IA generativa y LLMs</span><span class="count">8</span></button>
+      <button type="button" data-filter="dev" aria-pressed="false"><span data-es="Desarrollo y herramientas" data-en="Development &amp; tools">Desarrollo y herramientas</span><span class="count">4</span></button>
+      <button type="button" data-filter="bi" aria-pressed="false"><span data-es="BI y visualización" data-en="BI &amp; visualisation">BI y visualización</span><span class="count">2</span></button>
+    </div>
+
+    <div id="course-groups"></div>
+  </div>
+</div>
+
+<!-- EDUCATION -->
+<section class="block" id="educacion" style="padding-top:72px">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="rule" aria-hidden="true"></div>
+      <h2 data-es="Educación" data-en="Education">Educación</h2>
+    </div>
+    <div class="edu-grid">
+      <article class="edu reveal">
+        <span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 9 12 4 2 9l10 5 10-5z"/><path d="M6 11.5V16c0 1.7 2.7 3 6 3s6-1.3 6-3v-4.5"/><path d="M22 9v5"/></svg></span>
+        <div>
+          <h3><span data-es="Máster en Dirección y gestión de proyectos" data-en="Master's in Project Direction and Management">Máster en Dirección y gestión de proyectos</span><span class="progress" data-es="En curso" data-en="In progress">En curso</span></h3>
+          <p class="uni">Universidad Nebrija</p>
+          <p class="when">2026 – 2027</p>
+        </div>
+      </article>
+      <article class="edu reveal">
+        <span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 9 12 4 2 9l10 5 10-5z"/><path d="M6 11.5V16c0 1.7 2.7 3 6 3s6-1.3 6-3v-4.5"/><path d="M22 9v5"/></svg></span>
+        <div>
+          <h3 data-es="Estudios de Máster en Big Data y Business Analytics" data-en="Master's studies in Big Data and Business Analytics">Estudios de Máster en Big Data y Business Analytics</h3>
+          <p class="uni">Universidad Complutense de Madrid</p>
+          <p class="when">2023 – 2024</p>
+        </div>
+      </article>
+      <article class="edu reveal">
+        <span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 9 12 4 2 9l10 5 10-5z"/><path d="M6 11.5V16c0 1.7 2.7 3 6 3s6-1.3 6-3v-4.5"/><path d="M22 9v5"/></svg></span>
+        <div>
+          <h3 data-es="Experto en Ciencia de Datos" data-en="Postgraduate Expert in Data Science">Experto en Ciencia de Datos</h3>
+          <p class="uni">Universidad Europea de Madrid</p>
+          <p class="when">2023</p>
+        </div>
+      </article>
+      <article class="edu reveal">
+        <span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 9 12 4 2 9l10 5 10-5z"/><path d="M6 11.5V16c0 1.7 2.7 3 6 3s6-1.3 6-3v-4.5"/><path d="M22 9v5"/></svg></span>
+        <div>
+          <h3 data-es="Grado en Ingeniería Informática" data-en="Bachelor's in Computer Engineering">Grado en Ingeniería Informática</h3>
+          <p class="uni">Universidad de La Laguna · Tenerife</p>
+          <p class="when">2018 – 2022</p>
+        </div>
+      </article>
+    </div>
+
+    <div class="langs reveal" aria-label="Idiomas / Languages">
+      <div class="lang-card"><span data-es="Español" data-en="Spanish">Español</span> · <span data-es="nativo" data-en="native">nativo</span></div>
+      <div class="lang-card"><span data-es="Inglés" data-en="English">Inglés</span> · <span data-es="competencia profesional" data-en="professional proficiency">competencia profesional</span></div>
+    </div>
+
+    <!-- CONTACT -->
+    <div class="contact reveal" id="contacto">
+      <h2 data-es="¿Hablamos de datos, nube o IA?" data-en="Shall we talk data, cloud or AI?">¿Hablamos de datos, nube o IA?</h2>
+      <p data-es="Puedes escribirme por correo o conectar conmigo en LinkedIn. Trabajo en remoto desde Tenerife, España." data-en="You can email me or connect with me on LinkedIn. I work remotely from Tenerife, Spain.">Puedes escribirme por correo o conectar conmigo en LinkedIn. Trabajo en remoto desde Tenerife, España.</p>
+      <div class="cta">
+        <a class="btn white" href="mailto:rh.nerea@gmail.com">rh.nerea@gmail.com</a>
+        <button type="button" class="btn outline" id="copy-email">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          <span data-es="Copiar correo" data-en="Copy email">Copiar correo</span>
+        </button>
+        <a class="btn outline" href="https://www.linkedin.com/in/nerea-rodr%C3%ADguez-hern%C3%A1ndez-3318b9194" target="_blank" rel="noopener">LinkedIn</a>
+      </div>
+      <p class="copy-note" id="copy-note" role="status" aria-live="polite"></p>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="wrap">
+  <span>© <span id="year"></span> Nerea Rodríguez Hernández · <span data-es="Ingeniera de Datos" data-en="Data Engineer">Ingeniera de Datos</span></span>
+  <span>
+    <a href="mailto:rh.nerea@gmail.com">rh.nerea@gmail.com</a> ·
+    <a href="https://www.linkedin.com/in/nerea-rodr%C3%ADguez-hern%C3%A1ndez-3318b9194" target="_blank" rel="noopener">LinkedIn</a> ·
+    <a href="#inicio" data-es="Volver arriba" data-en="Back to top">Volver arriba</a>
+  </span>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+  var lang = "es";
+
+  var GROUPS = [
+    { id:"data",
+      es:"Ingeniería de datos y Big Data", en:"Data engineering & Big Data",
+      courses:[
+        {t:"Databricks Certified Data Engineer Associate – Preparation", noteEs:"Curso de preparación · no es la certificación", noteEn:"Preparation course · not the certification itself"},
+        {t:"Databricks Lakehouse Fundamentals"},
+        {t:"Spark and Python for Big Data with PySpark"},
+        {t:"Spark y Scala en Databricks: Big Data e ingeniería de datos"},
+        {t:"Scala desde Cero"},
+        {t:"Intro to Hadoop and MapReduce"},
+        {t:"Badge 1: Data Warehousing Workshop"},
+        {t:"Máster en SQL Server: Desde Cero a Nivel Profesional [2023]"}
+      ]},
+    { id:"ia",
+      es:"IA generativa y LLMs", en:"Generative AI & LLMs",
+      courses:[
+        {t:"Generative AI Fundamentals"},
+        {t:"LangChain for LLM Application Development"},
+        {t:"LangChain: Chat with Your Data"},
+        {t:"Building Generative AI Applications with Gradio"},
+        {t:"Building Systems with the ChatGPT API"},
+        {t:"ChatGPT Prompt Engineering for Developers"},
+        {t:"Large Language Models with Semantic Search"},
+        {t:"Understanding and Applying Text Embeddings"}
+      ]},
+    { id:"dev",
+      es:"Desarrollo y herramientas", en:"Development & tools",
+      courses:[
+        {t:"Docker, de principiante a experto"},
+        {t:"Patrones de diseño de software y principios SOLID"},
+        {t:"Curso Maestro de Python 3: Aprende Desde Cero"},
+        {t:"GIT+GitHub: Todo un sistema de control de versiones de cero"}
+      ]},
+    { id:"bi",
+      es:"BI y visualización", en:"BI & visualisation",
+      courses:[
+        {t:"Curso Completo Power BI Desktop – Última versión de Power BI"},
+        {t:"Curso Power BI – Análisis de Datos y Business Intelligence"}
+      ]}
+  ];
+
+  var CHECK = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>';
+  var container = document.getElementById("course-groups");
+
+  function renderCourses(){
+    var html = "";
+    GROUPS.forEach(function(g){
+      html += '<div class="course-group" data-group="' + g.id + '">';
+      html += '<h3>' + (lang === "es" ? g.es : g.en) +
+              ' <span class="n">' + g.courses.length + (lang === "es" ? " cursos" : " courses") + '</span></h3>';
+      html += '<ul class="course-list">';
+      g.courses.forEach(function(c){
+        html += '<li class="course"><span class="check">' + CHECK + '</span><div><b>' + c.t + '</b>';
+        if (c.noteEs) html += '<span class="note">' + (lang === "es" ? c.noteEs : c.noteEn) + '</span>';
+        html += '<div class="done">' + (lang === "es" ? "Completado en Bluetab" : "Completed at Bluetab") + '</div>';
+        html += '</div></li>';
+      });
+      html += '</ul></div>';
+    });
+    container.innerHTML = html;
+    applyFilter(currentFilter);
+  }
+
+  var currentFilter = "all";
+  function applyFilter(f){
+    currentFilter = f;
+    var groups = container.querySelectorAll(".course-group");
+    groups.forEach(function(el){
+      el.hidden = !(f === "all" || el.getAttribute("data-group") === f);
+    });
+    document.querySelectorAll(".filters button").forEach(function(b){
+      b.setAttribute("aria-pressed", b.getAttribute("data-filter") === f ? "true" : "false");
+    });
+  }
+  document.querySelectorAll(".filters button").forEach(function(b){
+    b.addEventListener("click", function(){ applyFilter(b.getAttribute("data-filter")); });
+  });
+
+  function setLang(next){
+    lang = next;
+    document.documentElement.lang = next;
+    document.title = next === "es"
+      ? "Nerea Rodríguez Hernández — Ingeniera de Datos"
+      : "Nerea Rodríguez Hernández — Data Engineer";
+    document.querySelectorAll("[data-es]").forEach(function(el){
+      var val = el.getAttribute(next === "es" ? "data-es" : "data-en");
+      if (val !== null) el.textContent = val;
+    });
+    document.getElementById("lang-es").setAttribute("aria-pressed", next === "es" ? "true" : "false");
+    document.getElementById("lang-en").setAttribute("aria-pressed", next === "en" ? "true" : "false");
+    renderCourses();
+  }
+  document.getElementById("lang-es").addEventListener("click", function(){ setLang("es"); });
+  document.getElementById("lang-en").addEventListener("click", function(){ setLang("en"); });
+
+  renderCourses();
+
+  var note = document.getElementById("copy-note");
+  document.getElementById("copy-email").addEventListener("click", function(){
+    var email = "rh.nerea@gmail.com";
+    function done(ok){
+      note.textContent = ok
+        ? (lang === "es" ? "Correo copiado: " + email : "Email copied: " + email)
+        : email;
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(email).then(function(){ done(true); }, function(){ done(false); });
+    } else {
+      var ta = document.createElement("textarea");
+      ta.value = email; document.body.appendChild(ta); ta.select();
+      try { done(document.execCommand("copy")); } catch(e){ done(false); }
+      document.body.removeChild(ta);
+    }
+  });
+
+  document.getElementById("year").textContent = new Date().getFullYear();
+
+})();
+</script>
+</body>
+</html>
